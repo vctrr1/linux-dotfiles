@@ -47,5 +47,13 @@
     "shell": {
       "program": "/usr/bin/fish"
     }
+  },
+  "context_servers": {
+    "solidcraft": {
+      "args": [
+        "mcp"
+      ],
+      "command": "/tmp/.mount_solidcCfhBjB/usr/bin/solidcraft-cli"
+    }
   }
 }

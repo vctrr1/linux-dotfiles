@@ -1,8 +1,8 @@
 bibata-cursor-theme-bin
+luciole-git
 moonshine-bin
 rayburst-bin
-rustdesk-unattended-wayland
 systemd-manager-tui-bin
 ttf-ms-fonts
 umbriel-git
-visual-studio-code-bin
+voxtype-bin

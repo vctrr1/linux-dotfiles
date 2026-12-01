@@ -71,3 +71,5 @@
 "Mod+Ctrl+Up" = "window-modify-height-down -0.02"
 "Mod+Ctrl+Down" = "window-modify-height-down +0.02"
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+Alt+Space" = { action = "spawn voxtype record toggle", repeat = false }
+"Mod+Shift+O" = { action = "spawn /home/victor/.local/bin/ocr-screen.sh", repeat = false }

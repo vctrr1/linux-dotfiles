@@ -9,11 +9,20 @@ reserve_space = false
 start = [ "launcher", "wallpaper", "workspaces", "clipboard", "notes", "widget_2" ]
 thickness = 30
 
+[bluetooth]
+connect_when_enabled = true
+connection_notifications = true
+
 [brightness]
 enable_ddcutil = true
 
+[calendar]
+
 [control_center]
-hidden_tabs = [ "power", "bluetooth" ]
+hidden_tabs = [ "power" ]
+
+    [control_center.calendar]
+    show_events_card = false
 
     [[control_center.shortcuts]]
     type = "caffeine"
@@ -29,6 +38,9 @@ hidden_tabs = [ "power", "bluetooth" ]
 
     [[control_center.shortcuts]]
     type = "session"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
 
 [desktop_widgets]
 schema_version = 2
@@ -79,6 +91,7 @@ blurred_desktop = true
 transition = [ "disc", "fade", "honeycomb", "wipe", "zoom" ]
 
 [lockscreen_widgets]
+enabled = false
 schema_version = 2
 widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2", "lockscreen-login-box@DP-3" ]
 
@@ -212,10 +225,10 @@ builtin = "Kanagawa"
 community_palette = "Everforest Material"
 mode = "dark"
 source = "wallpaper"
-wallpaper_scheme = "m3-tonal-spot"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "gtk3", "gtk4", "kitty", "niri", "qt", "umbriel" ]
+    builtin_ids = [ "gtk3", "gtk4", "kitty", "luciole", "niri", "qt", "umbriel" ]
     community_ids = [ "micro", "obsidian", "zed", "strata", "zathura", "yazi" ]
 
 [wallpaper]
@@ -226,13 +239,13 @@ transition = [ "disc", "fade", "honeycomb", "wipe", "zoom" ]
     path = "/home/victor/Imagens/wallpapers/a_street_lights_and_buildings_at_night.png"
 
     [wallpaper.last]
-    path = "/home/victor/Imagens/wallpapers/10.png"
+    path = "/home/victor/Imagens/wallpapers/2.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/victor/Imagens/wallpapers/10.png"
+    path = "/home/victor/Imagens/wallpapers/13.png"
 
     [wallpaper.monitors.DP-3]
-    path = "/home/victor/Imagens/wallpapers/10.png"
+    path = "/home/victor/Imagens/wallpapers/2.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/victor/Imagens/wallpapers/1.jpg"

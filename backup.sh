@@ -165,6 +165,10 @@ backup_file \
 backup_file \
     "$HOME_CONFIG/systemd/user/8bitdo-home.service" \
     "script-steam-bigpicture-tv/8bitdo-home.service"
+    # Script de reconhecimento de texto (OCR) no Wayland.
+backup_file \
+    "$HOME/.local/bin/ocr-screen.sh" \
+    "script-ocr-wayland/ocr-screen.sh"
 
 # Noctalia usa o export oficial para reunir os overrides da GUI.
 backup_noctalia
