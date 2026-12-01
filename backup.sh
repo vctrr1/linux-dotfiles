@@ -148,6 +148,7 @@ backup_dir "$HOME_CONFIG/fastfetch" "fastfetch"
 backup_dir "$HOME_CONFIG/niri" "niri"
 backup_dir "$HOME_CONFIG/umbriel" "umbriel"
 backup_dir "$HOME_CONFIG/zed" "zed"
+backup_dir "$HOME_CONFIG/voxtype" "voxtype"
 
 # Shells e configurações individuais.
 backup_file "$HOME/.zshrc" "zsh/.zshrc"
