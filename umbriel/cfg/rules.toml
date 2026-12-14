@@ -19,11 +19,6 @@ match.app_id = "^org[.]gnome[.]Nautilus$"
 default_floating = true
 default_floating_size_px = { width = 1080, height = 600 }
 
-# Diálogos de arquivos (Strata)
-[[window_rule]]
-match.app_id = "^io[.]github[.]lgse[.]Strata[.]FileChooser$"
-default_floating = true
-default_floating_size = { width = 0.7, height = 0.7 }
 
 # Outros diálogos de abrir e salvar arquivos
 [[window_rule]]
@@ -102,7 +97,14 @@ match.app_id = "^steam_app_1422450$"
 default_fullscreen = true
 default_output = "DP-2"
 
-# Strata floating window
+# Luciole floating window
 [[window_rule]]
-match.app_id = "^io[.]github[.]lgse[.]Strata$"
+match.app_id = "^dev[.]noctalia[.]luciole$"
 default_floating = true
+default_floating_size_px = { width = 1150}
+
+# Diálogos de arquivos (Luciole)
+[[window_rule]]
+match.app_id = "^dev[.]noctalia[.]luciole-chooser$"
+default_floating = true
+default_floating_size_px = { width = 1150, height = 700}

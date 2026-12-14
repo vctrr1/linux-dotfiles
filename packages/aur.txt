@@ -1,6 +1,7 @@
 bibata-cursor-theme-bin
 luciole-git
 moonshine-bin
+pacseek-bin
 rayburst-bin
 systemd-manager-tui-bin
 ttf-ms-fonts

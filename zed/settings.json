@@ -53,7 +53,7 @@
       "args": [
         "mcp"
       ],
-      "command": "/tmp/.mount_solidcCfhBjB/usr/bin/solidcraft-cli"
+      "command": "/home/victor/.local/bin/solidcraft-cli"
     }
   }
 }

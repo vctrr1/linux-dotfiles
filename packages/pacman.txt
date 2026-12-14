@@ -1,5 +1,6 @@
 7zip
 accountsservice
+adw-gtk-theme
 alsa-firmware
 alsa-plugins
 alsa-utils
@@ -25,7 +26,6 @@ cachyos-kernel-manager
 cachyos-keyring
 cachyos-micro-settings
 cachyos-mirrorlist
-cachyos-niri-noctalia
 cachyos-packageinstaller
 cachyos-plymouth-bootanimation
 cachyos-plymouth-theme
@@ -47,6 +47,7 @@ cryptsetup
 dbeaver
 dcraw
 ddcutil
+decibels
 device-mapper
 diffutils
 dmidecode
@@ -57,6 +58,7 @@ docker-compose
 dosfstools
 duf
 e2fsprogs
+edk2-ovmf
 efibootmgr
 efitools
 ethtool
@@ -111,6 +113,8 @@ lib32-vulkan-radeon
 libdvdcss
 libgsf
 libopenraw
+librewolf
+libvirt
 linux-cachyos
 linux-cachyos-headers
 linux-cachyos-lts
@@ -142,6 +146,7 @@ networkmanager
 networkmanager-openvpn
 nfs-utils
 nilfs-utils
+noctalia
 noctalia-greeter
 noto-fonts
 noto-fonts-cjk
@@ -156,9 +161,11 @@ openrgb-git
 openssh
 os-prober
 pacman-contrib
+pacseek-bin
 papers
 paru
 pavucontrol
+pdfarranger
 perl
 pipewire-alsa
 pipewire-pulse
@@ -175,6 +182,7 @@ python
 python-defusedxml
 python-evdev
 python-packaging
+qemu-full
 qt5ct
 qt6ct
 quickshell
@@ -202,6 +210,8 @@ starship
 steam
 sudo
 swayimg
+switcheroo
+swtpm
 sysfsutils
 systemd-manager-tui-bin
 tailscale
@@ -226,6 +236,7 @@ upower
 usb_modeswitch
 usbutils
 vim
+virt-manager
 vlc
 vlc-plugins-all
 voxtype-bin

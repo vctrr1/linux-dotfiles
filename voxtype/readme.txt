@@ -1,103 +1,157 @@
-# Voxtype — Reconhecimento de Voz
+1. INSTALAÇÃO
 
-Configuração do Voxtype para reconhecimento de voz local no Wayland, com aceleração por GPU Vulkan e integração com Quickshell e Umbriel.
+Instalar Voxtype pelo AUR:
+    paru -S voxtype-bin
 
-## 1. Instalação
+Dependências usadas na configuração:
+    sudo pacman -S pipewire-alsa wtype wl-clipboard libnotify
 
-Instalar o Voxtype pelo AUR:
-paru -S voxtype-bin
+Quickshell é necessário para o OSD nativo:
+    sudo pacman -S quickshell
 
-Instalar as dependências recomendadas:
-sudo pacman -S --needed pipewire-alsa wtype wl-clipboard libnotify
+Verificar:
+    voxtype --version
+    qs --version
+    echo $XDG_SESSION_TYPE
 
-Parao OSD QuickShell:
-sudo pacman -S quickshell
-voxtype setup osd --status
+2. CONFIGURAR MODELO E IDIOMA
 
-Para o OSD GTK4, caso necessário:
-sudo pacman -S gtk4 gtk4-layer-shell
+Executar o assistente:
+    voxtype configure
+    voxtype setup model
 
-Observação: o Quickshell é utilizado como frontend OSD nesta configuração.
+No seletor de modelos, escolher:
+    large-v3-turbo
 
-## 2. Configuração do usuário
-O diretório de configuração do Voxtype é:
-text
-~/.config/voxtype/
+O arquivo do modelo usado ficou em:
+    ~/.local/share/voxtype/models/ggml-large-v3-turbo.bin
 
-Arquivo principal:
-text
-~/.config/voxtype/config.toml
+Editar, se necessário:
+    ~/.config/voxtype/config.toml
 
-Restaurar a configuração deste repositório:
-mkdir -p ~/.config/voxtype
-cp -a voxtype/. ~/.config/voxtype/
+Configuração principal:
+    [whisper]
+    model = "large-v3-turbo"
+    language = "pt"
+    translate = false
+    mode = "local"
 
-## 3. Modelo de reconhecimento
-Os modelos são armazenados em:
-~/.local/share/voxtype/models/
+3. HABILITAR ACELERAÇÃO GPU (VULKAN)
 
-Após instalar o Voxtype, executar:
-voxtype setup model
-
-Selecionar o modelo desejado e aguardar o download.
-
-## 4. Aceleração por GPU
-Esta configuração utiliza o backend Vulkan. Para habilitar:
-sudo voxtype setup gpu --enable
-
-Verificar o backend:
-voxtype setup gpu
-
-O objetivo é utilizar o backend GPU (Vulkan), evitando o processamento exclusivamente pela CPU.
-
-## 5. OSD — Quickshell
-O Voxtype detecta automaticamente o Quickshell em sessões Wayland compatíveis. Verificar o estado:
-voxtype setup osd --status
-
-Verificar o Quickshell:
-qs --version
-
-Para consultar as opções de configuração do OSD:
-voxtype setup osd --help
-
-Temas OSD personalizados do usuário devem ser armazenados em:
-~/.config/voxtype/osd/
-
-## 6. Serviço systemd
-Habilitar o serviço do usuário para iniciar automaticamente:
-systemctl --user enable --now voxtype
-
-Verificar o funcionamento:
-systemctl --user status voxtype
-
-
-Consultar logs:
-journalctl --user -u voxtype -f
-
-## 7. Integração com Umbriel
-O atalho de gravação está configurado no arquivo:
-
-~/.config/umbriel/cfg/keybinds.toml
-"Ctrl+Alt+Space" = { action = "spawn voxtype record toggle", repeat = false }
-
-## 8. Verificação geral
 Executar:
-voxtype setup
-voxtype setup gpu
-voxtype setup osd --status
-voxtype info
+    sudo voxtype setup gpu --enable
 
-Verificar também se o serviço está ativo:
-systemctl --user is-active voxtype
+Verificar:
+    voxtype setup gpu
 
-Se precisar reiniciar:
-systemctl --user restart voxtype
+A configuração testada identificou a RX 6750 XT (AMD Navi 22) e o backend
+Vulkan. O log do Voxtype confirmou carregamento do modelo na GPU.
 
-## Observações
-- O reconhecimento de voz é realizado localmente com o modelo instalado.
-- O backend configurado nesta máquina utiliza Vulkan.
-- O OSD utiliza Quickshell.
-- O histórico de transcrições não é incluído no backup.
-- Os modelos de reconhecimento não são incluídos no repositório.
-- A configuração principal é preservada em `~/.config/voxtype/`.
-- O atalho de teclado é mantido na configuração do Umbriel.
+4. SERVIÇO EM SEGUNDO PLANO
+
+Habilitar e iniciar o serviço do usuário:
+    systemctl --user enable --now voxtype
+
+Verificar:
+    systemctl --user status voxtype
+
+Reiniciar após alterações no config.toml:
+    systemctl --user restart voxtype
+
+5. ATALHO GLOBAL NO UMBRIEL
+
+O listener interno de hotkey do Voxtype foi desativado porque falhou ao
+acessar /dev/input/event*. Não adicionar o usuário ao grupo input apenas
+para contornar isso.
+
+No arquivo de configuração de atalhos do Umbriel, adicionar:
+    "Ctrl+Alt+Space" = { action = "spawn voxtype record toggle", repeat = false }
+
+No config.toml do Voxtype, manter o hotkey interno desativado:
+    [hotkey]
+    enabled = false
+    key = "SCROLLLOCK"
+    modifiers = []
+    mode = "toggle"
+
+Atenção: não deixar chaves enabled duplicadas dentro da mesma seção TOML.
+
+Teste manual:
+    voxtype record toggle
+
+6. OSD NATIVO COM QUICKSHELL
+
+Configuração usada em ~/.config/voxtype/config.toml:
+    [osd]
+    frontend = "auto"
+    style = "capsule"
+
+O layout da cápsula é:
+    layout = "pill"
+
+Configurações visuais adicionais podem incluir posição, largura, altura e
+margem. O setup testado usou:
+    enabled = true
+    position = "bottom-center"
+    width_px = 400
+    height_px = 48
+    margin_px = 24
+
+Depois de alterar o OSD:
+    systemctl --user restart voxtype
+
+Verificar frontend:
+    voxtype setup osd --status
+
+Ver estilos disponíveis e o ativo:
+    voxtype info styles
+
+Trocar estilo (exemplo):
+    voxtype config set osd.style aura
+    systemctl --user restart voxtype
+
+Voltar para capsule:
+    voxtype config set osd.style capsule
+    systemctl --user restart voxtype
+
+7. VRAM / JOGOS — OPÇÕES OPCIONAIS
+
+No bloco [whisper], existem estas opções:
+    on_demand_loading = false
+    gpu_isolation = false
+
+A ideia é evitar manter o modelo residente na GPU quando não estiver
+transcrevendo. Para experimentar isolamento de GPU:
+    voxtype config set whisper.gpu_isolation true
+    systemctl --user restart voxtype
+
+
+8. DIAGNÓSTICO RÁPIDO
+
+Estado do serviço:
+    systemctl --user status voxtype
+
+Log recente:
+    journalctl --user -u voxtype -n 80 --no-pager
+
+Configuração do OSD:
+    voxtype setup osd --status
+    voxtype info styles
+
+Teste de gravação:
+    voxtype record toggle
+
+Recarregar configuração:
+    systemctl --user restart voxtype
+
+9. CAMINHOS IMPORTANTES
+
+Configuração:
+    ~/.config/voxtype/config.toml
+
+Modelos:
+    ~/.local/share/voxtype/models/
+
+Histórico:
+    ~/.local/share/voxtype/history/
+
